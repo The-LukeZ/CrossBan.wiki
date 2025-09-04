@@ -11,27 +11,18 @@
    ```
 
 2. **Prepare Environment File**:
-   - Copy the example: `cp .env.example .env.local`
-   - Edit .env.local with your details:
-     - `BOT_TOKEN`: Your Discord bot token.
-     - `GUILDS`: Comma-separated list of server IDs (e.g., "123456789,987654321").
-     - `DATABASE_URL`: Connection string for PostgreSQL (e.g., "postgresql://<username>:<passowrd>@database_dev/crossban_dev").
-       - `database_dev` stands for the container name, so you don't have to change that.
-       - `crossban_dev` is the name of the database, and you shouldn't change that, if you're an unexperienced user.
-     - Other fields like `NODE_ENV` (set to "development" for testing).
+   - Copy the example: `cp .env.example .env`
+   - Edit .env.local with your details.
 
 3. **Start the Bot**:
    ```bash
-   pnpm docker:dev:build # run this only once, otherwise data will be lost
-   pnpm docker:dev       # use this once you have built the container
+   pnpm docker:build  # run this only once, otherwise data will be lost
+   pnpm docker:start  # use this once you have built the container
    ```
-   - This builds and runs the app in containers. Check logs with Docker desktop or the command `docker logs bot_dev`.
-     You may have to change the container name.
+   - This builds and runs the app in containers.
 
 4. **Invite the Bot**:
    - Use the Discord Developer portal to generate an invite link with permissions for managing bans and messages, and most importantly seeing Audit Logs.
 
 5. **Verify**:
    - The bot should appear online in your servers. Run config to start configuring.
-
-For production, use `docker-compose.prod.yml` and `.env.production`. Stop with `pnpm docker:dev:down` / `pnpm docker:prod:down`.
