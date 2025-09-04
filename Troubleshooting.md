@@ -7,10 +7,7 @@
 
 ## Logs and Debugging
 
-- View Docker logs:
-
-  - Dev: `docker-compose -f 'docker-compose.dev.yml' logs`
-  - Prod: docker-compose -f 'docker-compose.prod.yml' logs
+- View Docker logs: `docker compose logs`
 
 - Enable debug logging in non-production mode by setting a webhook in the env file with the key `LOGGING_WEBHOOK`.
 - If issues persist, check the bot's console output.
