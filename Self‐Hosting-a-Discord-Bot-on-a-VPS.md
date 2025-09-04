@@ -71,24 +71,24 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 2. **Create Environment File**:
    - Copy the example environment file:
      ```
-     cp .env.example .env.production
+     cp .env.example .env
      ```
-   - Edit `.env.production` with your details:
+   - Edit `.env` with your details:
      ```
-     nano .env.production
+     nano .env
      ```
      Fill in the following (replace placeholders):
      - `BOT_TOKEN`: Your Discord bot token.
      - `GUILDS`: Comma-separated list of Discord server IDs (e.g., `123456789,987654321`).
-     - `DATABASE_URL`: PostgreSQL connection string (e.g., `postgresql://crossban:yourpassword@crossban_ive/crossban`).
+     - `DATABASE_URL`: PostgreSQL connection string (e.g., `postgresql://crossban:yourpassword@database/crossban`).
      - `POSTGRES_USER`: Database user (e.g., `crossban`).
      - `POSTGRES_PASSWORD`: Secure password for the database.
-     - `POSTGRES_DB`: Database name (recommended: `crossban_live`).
-     - `NODE_ENV`: Set to `production`.
+     - `POSTGRES_DB`: Database name (recommended: `crossban_data`).
+     - `NODE_ENV`: Set to `production`. Otherwise it will be treated as "development mode".
      - `LOGGING_WEBHOOK`: Optional Discord webhook URL for logging (create via server settings > Integrations > Webhooks).
-       - This is currently only usable in development mode, but it may be usable too in live mode.
+       - This is currently only usable in development mode, but it may be usable too in production mode.
 
-     Example .env.production:
+     Example .env:
      ```
      BOT_TOKEN=your-discord-bot-token-here
      GUILDS="123456789,987654321"
@@ -118,20 +118,20 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 ## Step 3: Configure and Run the Bot
 
 1. **Build and Start the Bot**:
-   - Use the production Docker Compose file:
+   - Use the Docker Compose file:
      ```
-     pnpm run docker:dev:build
+     pnpm run docker:build
      ```
    - This builds the Docker images (blueprint -> house), starts the bot and PostgreSQL database (start living in the house), and runs them in detached mode (so they run in the background, even when you disconnect from the server).
 
 2. **Verify the Setup**:
    - Check container status:
      ```
-     docker compose -f docker-compose.prod.yml ps
+     docker compose ps
      ```
    - View logs:
      ```
-     docker compose -f docker-compose.prod.yml logs -f
+     docker compose logs -f
      ```
    - The bot should appear online in your Discord servers. Run `/config` in Discord to configure settings.
 
@@ -144,7 +144,7 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 ### Logs
 - View real-time logs:
   ```
-  docker compose -f docker-compose.prod.yml logs
+  docker compose logs
   ```
 - In development mode, logs are also sent to the configured webhook if set.
 
@@ -160,7 +160,7 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 
 - Restart:
   ```
-  pnpm run docker:prod:restart
+  pnpm run docker:restart
   ```
 
 <details>
