@@ -6,6 +6,7 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 ## Prerequisites
 
 ### Minimum VPS Requirements
+
 - **OS**: Ubuntu 22.04 LTS or similar Linux distribution (recommended for Docker compatibility).
 - **RAM**: At least 2GB because Docker is known for eating RAM for breakfast.
 - **Storage**: 10GB+ free space (for Docker images, database, and logs). 20GB+ is better.
@@ -19,15 +20,18 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 ### Software Requirements
 
 #### Server Requirements
+
 - **Docker**: Version 27+ (use the newest version so you don't have to update it for a longer time)
 - **Docker Compose**: Version 2.39 (same thinking as above)
 - **Git**: For cloning the repository.
 - **SSH Access**: To your VPS for remote management.
 
 #### Local Requirements
+
 - An SSH client like [Termius](https://termius.com/) to safely connect to your VPS and have an easy to use user interface.
 
 ### Other Requirements
+
 - A Discord bot token (create one at the [Discord Developer Portal](https://discord.com/developers/applications)).
   A guide to that later on.
 
@@ -36,9 +40,10 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 ## Step 1: Prepare Your VPS
 
 1. **Connect to Your VPS**:
-// TODO
+   // TODO
 
 2. **Update the System**:
+
    ```
    sudo apt update && sudo apt upgrade
    ```
@@ -46,9 +51,10 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
    Remember that you don't see the password you type in for safety reasons.
 
 3. **Install Docker and Docker Compose**:
-  Please refer to the offical [Docker Docs](https://docs.docker.com/engine/install/) for the correct installation method for your OS.
+   Please refer to the offical [Docker Docs](https://docs.docker.com/engine/install/) for the correct installation method for your OS.
 
 4. **Install Git**:
+
    ```
    sudo apt install git
    ```
@@ -63,32 +69,37 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 ## Step 2: Clone and Set Up the Repository
 
 1. **Clone the Repository**:
+
    ```
    git clone https://github.com/The-LukeZ/CrossBan.git
    cd CrossBan
    ```
 
 2. **Create Environment File**:
+
    - Copy the example environment file:
      ```
      cp .env.example .env
      ```
    - Edit `.env` with your details:
+
      ```
      nano .env
      ```
+
      Fill in the following (replace placeholders):
+
      - `BOT_TOKEN`: Your Discord bot token.
      - `GUILDS`: Comma-separated list of Discord server IDs (e.g., `123456789,987654321`).
      - `DATABASE_URL`: PostgreSQL connection string (e.g., `postgresql://crossban:yourpassword@database/crossban`).
      - `POSTGRES_USER`: Database user (e.g., `crossban`).
      - `POSTGRES_PASSWORD`: Secure password for the database.
      - `POSTGRES_DB`: Database name (recommended: `crossban_data`).
-     - `NODE_ENV`: Set to `production`. Otherwise it will be treated as "development mode".
      - `LOGGING_WEBHOOK`: Optional Discord webhook URL for logging (create via server settings > Integrations > Webhooks).
-       - This is currently only usable in development mode, but it may be usable too in production mode.
+       - This should only be used for debugging purposes as it produces a lot of logs.
 
      Example .env:
+
      ```
      BOT_TOKEN=your-discord-bot-token-here
      GUILDS="123456789,987654321"
@@ -96,7 +107,6 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
      POSTGRES_USER=crossban
      POSTGRES_PASSWORD=securepassword
      POSTGRES_DB=crossban
-     NODE_ENV=production
      LOGGING_WEBHOOK=https://discord.com/api/webhooks/...
      ```
 
@@ -118,6 +128,7 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 ## Step 3: Configure and Run the Bot
 
 1. **Build and Start the Bot**:
+
    - Use the Docker Compose file:
      ```
      pnpm run docker:build
@@ -125,6 +136,7 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
    - This builds the Docker images (blueprint -> house), starts the bot and PostgreSQL database (start living in the house), and runs them in detached mode (so they run in the background, even when you disconnect from the server).
 
 2. **Verify the Setup**:
+
    - Check container status:
      ```
      docker compose ps
@@ -142,15 +154,16 @@ This guide provides a step-by-step process to self-host the CrossBan Discord bot
 ## Step 4: Monitoring and Maintenance
 
 ### Logs
+
 - View real-time logs:
   ```
   docker compose logs
   ```
-- In development mode, logs are also sent to the configured webhook if set.
 
 ### Updates
 
 - Pull the latest code:
+
   ```
   # Go into directory where the code is located
   cd CrossBan
@@ -173,17 +186,19 @@ Additional documentation will be added when that needs to be done.
 
 - Backup the database volume:
   ```bash
-  # REMEMBER TO SWAP THE DATABASE NAME AND POSTGRES USER NAME AND DELETE THE BRACKETS! 
+  # REMEMBER TO SWAP THE DATABASE NAME AND POSTGRES USER NAME AND DELETE THE BRACKETS!
   docker compose exec postgres pg_dump -U {POSTGRES_USER} {POSTGRES_DB} > backup.sql
   ```
 - Store `backup.sql` securely (e.g., off-VPS).
 
 ### Stopping the Bot
+
 ```
 pnpm run docker:down
 ```
 
 ### Restarting
+
 ```
 pnpm run docker:restart
 ```
@@ -193,6 +208,7 @@ pnpm run docker:restart
 ## Troubleshooting
 
 ### Common Issues
+
 - **Bot Not Starting**: Check `.env` for errors. Ensure `BOT_TOKEN` is valid and permissions are correct.
 - **Database Connection Failed**: Verify `DATABASE_URL` and that PostgreSQL is running (`docker compose ps`).
 - **Permissions Errors**: Ensure the bot has `Ban Members` and `View Audit Log` in all servers.
@@ -200,6 +216,7 @@ pnpm run docker:restart
   If a container is stuck in a restart-loop (containers restart themselves if they fail) stop the containers with `pnpm run docker:down` and open a Github Issue so we can resolve this together.
 
 ### Database Issues
+
 - If PostgreSQL fails to start, delete the volume and restart:
   ```bash
   docker compose down -v
@@ -210,14 +227,17 @@ pnpm run docker:restart
 > This deletes all data; use only if necessary.
 
 ### Performance
+
 - For high-traffic servers, increase VPS resources.
 
 ## Security Considerations
+
 - **Environment Variables**: Never commit `.env` to Git (This is done by default with the `.gitignore` file). Use strong passwords.
 - **Updates**: Keep Docker and the system updated to patch vulnerabilities.
 - **Access**: Limit SSH access with key-based authentication. (For advanced users)
 
 ## Additional Resources
+
 - [Discord.js Documentation](https://discord.js.org/)
 - [Docker Compose Docs](https://docs.docker.com/compose/)
 - [PostgreSQL Docs](https://www.postgresql.org/docs/)

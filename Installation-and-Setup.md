@@ -12,7 +12,7 @@
 
 2. **Prepare Environment File**:
    - Copy the example: `cp .env.example .env`
-   - Edit .env.local with your details.
+   - Edit .env with your details.
 
 3. **Start the Bot**:
    ```bash

@@ -9,7 +9,7 @@
 
 - View Docker logs: `docker compose logs`
 
-- Enable debug logging in non-production mode by setting a webhook in the env file with the key `LOGGING_WEBHOOK`.
+- Enable debug logging by setting a webhook in the env file with the key `LOGGING_WEBHOOK`. This will produce **a ton** of logs, so only use it for debugging purposes.
 - If issues persist, check the bot's console output.
 - Open a GitHub Issue if nothing works.
 
