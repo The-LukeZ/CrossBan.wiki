@@ -1,4 +1,5 @@
 ## Navigation
+
 - [Home](Home)
 - [Overview](Overview)
 - [Installation and Setup](Installation-and-Setup)
@@ -10,5 +11,6 @@
 - [Home](Home)
 
 ## Project Details
+
 - **Version:** 1.0.0-beta
 - **License:** [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)

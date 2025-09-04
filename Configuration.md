@@ -4,10 +4,12 @@ Configuration is done via Discord slash commands. Only administrators should be 
 > The default permissions needed for config commands is **Admin**.
 
 ## Basic Setup
+
 - Invite the bot to all servers you want to connect.
 - Run `/config sources-of-truth` to add trusted users/bots (their bans are treated as authoritative).
 
 ## Key Settings
+
 - **Incoming Bans**: Enable/disable syncing bans from other servers to this one.
 - **Outgoing Bans**: Enable/disable sharing this server's bans with others.
 - **Unban Mode**: Choose "Automatic" (auto-unban) or "Review" (manual decision via logs).
